@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}Administration{% endblock %}
+{% block content %}
+<section class="page-head">
+  <div class="container">
+    <h1>Administration</h1>
+    <p>Manage the announcements shown on the website.</p>
+  </div>
+</section>
+
+<section class="content">
+  <div class="container">
+    <div class="toolbar">
+      <h2>{{ items|length }} announcement{{ '' if items|length == 1 else 's' }}</h2>
+      <a class="btn" href="{{ url_for('admin_new') }}">New announcement</a>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Title</th><th>Date</th><th>Status</th><th>Actions</th></tr>
+        </thead>
+        <tbody>
+          {% for a in items %}
+          <tr>
+            <td>{{ a.title }}</td>
+            <td>{{ a.created_at.strftime('%d/%m/%Y') }}</td>
+            <td>{% if a.is_pinned %}<span class="badge">Important</span>{% else %}Normal{% endif %}</td>
+            <td class="actions">
+              <a class="btn btn-small btn-light" href="{{ url_for('admin_edit', id=a.id) }}">Edit</a>
+              <form method="post" action="{{ url_for('admin_delete', id=a.id) }}"
+                    onsubmit="return confirm('Delete this announcement?');">
+                <button class="btn btn-small btn-danger" type="submit">Delete</button>
+              </form>
+            </td>
+          </tr>
+          {% else %}
+          <tr><td colspan="4">No announcements yet. Add the first one.</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+{% endblock %}

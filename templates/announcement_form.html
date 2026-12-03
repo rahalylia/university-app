@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}{{ heading }}{% endblock %}
+{% block content %}
+<section class="page-head">
+  <div class="container">
+    <h1>{{ heading }}</h1>
+  </div>
+</section>
+
+<section class="content">
+  <div class="container narrow">
+    <form class="form-card" method="post" action="{{ action }}">
+      <label for="title">Title</label>
+      <input id="title" name="title" type="text" maxlength="200" value="{{ announcement.title }}" required>
+
+      <label for="content">Content</label>
+      <textarea id="content" name="content" rows="8" required>{{ announcement.content }}</textarea>
+
+      <label class="check">
+        <input type="checkbox" name="is_pinned" {{ 'checked' if announcement.is_pinned }}>
+        Mark as important (shown first, highlighted)
+      </label>
+
+      <div class="form-actions">
+        <button class="btn" type="submit">Save announcement</button>
+        <a class="btn btn-light" href="{{ url_for('admin') }}">Cancel</a>
+      </div>
+    </form>
+  </div>
+</section>
+{% endblock %}

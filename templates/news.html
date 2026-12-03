@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}News{% endblock %}
+{% block content %}
+<section class="page-head">
+  <div class="container">
+    <h1>News and announcements</h1>
+    <form class="search search-wide" action="{{ url_for('news') }}" method="get" role="search">
+      <input type="search" name="q" value="{{ q }}" placeholder="Search by title or content" aria-label="Search announcements">
+      <button type="submit" class="btn">Search</button>
+    </form>
+  </div>
+</section>
+
+<section class="content">
+  <div class="container narrow">
+    {% if q %}
+      <p class="result-info">{{ items|length }} result{{ '' if items|length == 1 else 's' }} for “{{ q }}”.
+        <a href="{{ url_for('news') }}">Clear the search</a></p>
+    {% endif %}
+
+    {% for a in items %}
+    <article class="news-card {{ 'pinned' if a.is_pinned }}">
+      <div class="news-meta">
+        {% if a.is_pinned %}<span class="badge">Important</span>{% endif %}
+        <time>{{ a.created_at.strftime('%d/%m/%Y') }}</time>
+      </div>
+      <h2>{{ a.title }}</h2>
+      <p>{{ a.content }}</p>
+    </article>
+    {% else %}
+    <div class="empty">
+      {% if q %}
+        <p>No announcement matches “{{ q }}”. Try another word or clear the search.</p>
+      {% else %}
+        <p>There are no announcements yet.</p>
+      {% endif %}
+    </div>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}
