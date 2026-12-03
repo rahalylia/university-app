@@ -1,4 +1,4 @@
--- Run this file once in pgAdmin (Query Tool) on the database "univdb"
+
 
 CREATE TABLE IF NOT EXISTS departments (
     id SERIAL PRIMARY KEY,
